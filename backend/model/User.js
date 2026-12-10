@@ -1,6 +1,7 @@
-const pg = require('pg');
+const mongoose = require('mongoose');
 
-const userSchema = new pg.Schema({
+
+const userSchema = new mongoose.Schema({
     username: {
         type: String,
         required: true,
@@ -19,7 +20,13 @@ const userSchema = new pg.Schema({
         type: [String],
         enum: ['user', 'admin'],
         default: ['user']
+    },
+    verified: {
+        type: Boolean,
+        default: false
     }
 });
 
-module.exports = pg.model('User', userSchema);
+const User = mongoose.model('User', userSchema);
+
+module.exports = User;
