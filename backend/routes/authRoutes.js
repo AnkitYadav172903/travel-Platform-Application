@@ -9,5 +9,4 @@ const admin = require("../middleware/adminMiddleare.js");
 router.post("/register", registerUser);
 router.post("/login", loginUser);
 router.get("/users", Protect, admin, getUsers);
-
 module.exports = router;

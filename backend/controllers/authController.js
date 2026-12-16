@@ -7,6 +7,7 @@ const sendEmail = require("../utils/sendEmail.js");
 const generateToken = (id) => {
   return jwt.sign({ id }, process.env.JWT_SECRET, {
     expiresIn: "7d",
+       
   });
 }
 
@@ -25,23 +26,21 @@ const registerUser = async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, salt);
 
 
-    const user = User.create({ username, email, password: hashedPassword });
+    const user = await User.create({ username, email, password: hashedPassword });
     
     if(user) {
-    const otp = Math.floor(100000 + Math.random() * 900000).toString();
-
-    const message = 'Hello,\nThank you for choosing ApnaVaas!\nYour One-Time Password (OTP) for email verification is:\n{{OTP}}\nThis OTP is valid for 5 minutes. Please do not share it with anyone.\nIf you did not request this verification code, please ignore this email.\n\nRegards,\nTeam Apnavaas\nYour Stay, Your Comfort.';
+    const message = 'Hello,\nThank you for registering. Your account is ready to use.';
 
     await sendEmail(email, "Welcome to ApnaVaas, Your OTP for Email Verification", message);
 
-    res.status(201).json({
-        _id: user._id,
-        name: user.name,
+      res.status(201).json({
+        id: user.id,
+        username: user.username,
         email: user.email,
-        role: user.role,
-        token: generateToken(user._id),
-    });
-   }
+        roles: user.roles,
+        token: generateToken(user.id),
+      });
+    }
    else {
     res.status(400).json({ message: "Invalid user data" });
    }
@@ -61,12 +60,13 @@ const loginUser = async (req, res) => {
   try {
     const user = await User.findOne({ email });
     if (user && (await bcrypt.compare(password, user.password))) {
+
       res.json({
-        _id: user._id,
-        name: user.name,
+        id: user.id,
+        username: user.username,
         email: user.email,
-        role: user.role,
-        token: generateToken(user._id),
+        roles: user.roles,
+        token: generateToken(user.id),
       });
     } else {
       res.status(401).json({ message: "Invalid email or password" });
