@@ -24,8 +24,12 @@ const userSchema = new mongoose.Schema({
     verified: {
         type: Boolean,
         default: false
+    },
+    verificationCode: {
+        type: String,
+        required: false
     }
-});
+}, { timestamps: true } );
 
 const User = mongoose.model('User', userSchema);
 

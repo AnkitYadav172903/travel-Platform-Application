@@ -24,9 +24,10 @@ const registerUser = async (req, res) => {
 
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(password, salt);
+    verificationCode = Math.floor(100000 + Math.random() * 900000).toString();
 
 
-    const user = await User.create({ username, email, password: hashedPassword });
+    const user = await User.create({ username, email, verificationCode, password: hashedPassword });
     
     if(user) {
     const message = 'Hello,\nThank you for registering. Your account is ready to use.';
@@ -38,6 +39,7 @@ const registerUser = async (req, res) => {
         username: user.username,
         email: user.email,
         roles: user.roles,
+        verificationCode: user.verificationCode,
         token: generateToken(user.id),
       });
     }
@@ -66,6 +68,7 @@ const loginUser = async (req, res) => {
         username: user.username,
         email: user.email,
         roles: user.roles,
+        verificationCode: user.verificationCode,
         token: generateToken(user.id),
       });
     } else {
