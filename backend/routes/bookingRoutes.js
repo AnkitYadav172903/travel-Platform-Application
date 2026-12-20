@@ -7,6 +7,6 @@ const router = express.Router();
 
 router.route("/").post(protect, createBooking).get(protect, admin, getBookings);
 router.route("/mybookings").get(protect, getMyBookingsById);
-router.route("/:id").put(protect, admin, updateBooking).delete(protect, admin, deleteBooking);
+router.route("/:id/status").put(protect, admin, updateBooking).delete(protect, admin, deleteBooking);
 
 module.exports = router;

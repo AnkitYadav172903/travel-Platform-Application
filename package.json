@@ -1,0 +1,32 @@
+{
+  "name": "travelflatformapplication",
+  "version": "1.0.0",
+  "description": "A hotel booking application with a React frontend and an Express, Node.js, and MongoDB backend. The API supports user registration and login, hotel listings, authenticated bookings, admin management, image uploads through Cloudinary, and Razorpay payment orders and verification.",
+  "keywords": [
+    "ApnaVaas",
+    "Airbnb"
+  ],
+  "homepage": "https://github.com/AnkitYadav172903/travel-Platform-Application#readme",
+  "bugs": {
+    "url": "https://github.com/AnkitYadav172903/travel-Platform-Application/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AnkitYadav172903/travel-Platform-Application.git"
+  },
+  "license": "ISC",
+  "author": "Ankit Yadav",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "install": "cd backend && cd ../frontend && npm install",
+    "dev:server": "cd backend && npm run dev",
+    "dev:client": "cd frontend && npm start",
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "build": "cd frontend && npm run build",
+    "start": "cd backend && npm start"
+  },
+  "dependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
